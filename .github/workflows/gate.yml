@@ -1,0 +1,11 @@
+name: Prompt-Diff-Eval CI Gate
+on: [push, pull_request]
+jobs:
+  eval-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python prompt_diff_eval.py eval_suites/passing_suite.jsonl --min-pass-rate 100
